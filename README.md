@@ -4,22 +4,41 @@ Personal Claude Code skills, shared across projects.
 
 | Skill | Version | What it does |
 | --- | --- | --- |
-| [`docs-work`](skills/docs-work/SKILL.md) | 1.0.0 | Task-folder workflow: `docs/work/<date>-<slug>/` with plan, walkthrough, result, and a handoff for the next session |
+| [`docs-work`](skills/docs-work/SKILL.md) | 1.1.0 | Task-folder workflow: `docs/work/<date>-<slug>/` with plan, walkthrough, result, and a handoff for the next session |
 
 ## Install
 
-Link each skill into the user skills folder so every project sees it:
+### From the marketplace (recommended)
+
+In Claude Code:
+
+```text
+/plugin install docs-work --marketplace mushonnif/docs-work
+```
+
+On Claude Code older than 2.1.275, add the marketplace first, then install:
+
+```text
+/plugin marketplace add mushonnif/docs-work
+/plugin install docs-work@docs-work
+```
+
+As a plugin, the skill is named `docs-work:docs-work`, so call it manually with `/docs-work:docs-work`. It still loads on its own when a task fits. Update later with `/plugin marketplace update docs-work`.
+
+### Manual (symlink)
+
+Link the skill into the user skills folder so every project sees it:
 
 ```sh
 git clone git@github.com:mushonnif/docs-work.git ~/claude-skills
 ln -s ~/claude-skills/skills/docs-work ~/.claude/skills/docs-work
 ```
 
-Edits in the repo take effect right away through the link. To pin a release instead, check out its tag: `git -C ~/claude-skills checkout v1.0.0`.
+Edits in the repo take effect right away through the link. To pin a release instead, check out its tag: `git -C ~/claude-skills checkout v1.1.0`. To use it in one project only, link it into that project's `.claude/skills/` instead.
 
-To use it in one project only, link it into that project's `.claude/skills/` instead of `~/.claude/skills/`.
+Use one method, not both, or Claude sees the skill twice.
 
-Check it loaded: start Claude Code and run `/docs-work`, or ask "what skills do you have?".
+Check it loaded: start Claude Code and run `/docs-work` (or `/docs-work:docs-work` for the plugin), or ask "what skills do you have?".
 
 ---
 
@@ -27,7 +46,7 @@ Check it loaded: start Claude Code and run `/docs-work`, or ask "what skills do 
 
 Every non-trivial task gets its own folder of documents, so the work can be reviewed before it starts, followed while it runs, and picked up by a fresh session afterwards.
 
-```
+```text
 docs/work/
 ├── _template/                      # optional: project's own templates
 ├── 2026-11-26-login-page/
@@ -76,7 +95,7 @@ Every open question comes with a recommended option. Once you approve, the plan 
 
 At the end of a session, Claude writes `handoff-<id>.md` in the **next** task's folder: the task, what was learned (paths, commands, known issues), and done criteria. The last criterion always says to write the following handoff, so a long series chains on its own. You get one line to paste into a new session, e.g.:
 
-```
+```text
 read docs/work/2026-11-27-login-page-e2/handoff-e2.md to start the task
 ```
 
@@ -99,7 +118,7 @@ Releases follow [Semantic Versioning](https://semver.org): major for changes tha
 To cut a release:
 
 ```sh
-# bump VERSION, the table above and CHANGELOG.md, then
+# bump VERSION, both files in .claude-plugin/, the table above and CHANGELOG.md, then
 git commit -am "chore: release vX.Y.Z"
 git tag -a vX.Y.Z -m "vX.Y.Z"
 git push origin main --follow-tags

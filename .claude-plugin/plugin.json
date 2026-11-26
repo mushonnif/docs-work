@@ -1,0 +1,9 @@
+{
+  "name": "docs-work",
+  "version": "1.1.0",
+  "description": "Task-folder workflow: docs/work/<date>-<slug>/ with plan, walkthrough, result, owner approval for big tasks, and a handoff for the next session.",
+  "author": { "name": "Mushonnif Ahmad" },
+  "homepage": "https://github.com/mushonnif/docs-work",
+  "repository": "https://github.com/mushonnif/docs-work",
+  "keywords": ["workflow", "planning", "documentation", "handoff"]
+}
